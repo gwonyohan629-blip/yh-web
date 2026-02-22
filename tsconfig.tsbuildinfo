@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/components/Navigation.tsx","./src/pages/AnimationPage.tsx","./src/pages/HomePage.tsx","./src/pages/UploadPage.tsx","./src/pages/ViewerPage.tsx","./src/store/appStore.ts","./src/utils/animationEngine.ts","./src/utils/fileManager.ts","./src/utils/i18n.ts"],"version":"5.9.3"}

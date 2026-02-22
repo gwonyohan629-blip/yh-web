@@ -1,0 +1,200 @@
+import i18next from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+const resources = {
+  ko: {
+    translation: {
+      nav: { home: '홈', upload: '업로드', animations: '애니메이션', viewer: '뷰어' },
+      home: {
+        title: 'YH - AI 3D 애니메이션',
+        description: '3D 캐릭터를 업로드하고 AI로 애니메이션을 생성하세요',
+        upload: '파일 업로드',
+        generate: '애니메이션 생성',
+      },
+      upload: {
+        title: '3D 파일 업로드',
+        description: 'FBX, OBJ, VMA 또는 ZIP 파일을 선택하세요',
+        selectFile: '파일 선택',
+        uploading: '업로드 중...',
+        success: '파일이 성공적으로 업로드되었습니다',
+        error: '파일 업로드에 실패했습니다',
+        myFiles: '내 파일',
+        noFiles: '업로드된 파일이 없습니다',
+      },
+      animation: {
+        title: 'AI 애니메이션 생성',
+        promptLabel: '모션 프롬프트',
+        promptPlaceholder: '예: 달리기, 점프, 검 공격',
+        generate: '생성',
+        generating: '생성 중...',
+        success: '애니메이션 생성이 시작되었습니다',
+        error: '애니메이션 생성에 실패했습니다',
+        selectFile: '파일을 먼저 선택하세요',
+        noAnimations: '생성된 애니메이션이 없습니다',
+      },
+      viewer: {
+        title: '3D 뷰어',
+        play: '재생',
+        pause: '일시정지',
+        reset: '초기화',
+      },
+      common: {
+        loading: '로딩 중...',
+        error: '오류',
+        success: '성공',
+        cancel: '취소',
+        delete: '삭제',
+        download: '다운로드',
+      },
+    },
+  },
+  en: {
+    translation: {
+      nav: { home: 'Home', upload: 'Upload', animations: 'Animations', viewer: 'Viewer' },
+      home: {
+        title: 'YH - AI 3D Animation',
+        description: 'Upload 3D characters and generate animations with AI',
+        upload: 'Upload File',
+        generate: 'Generate Animation',
+      },
+      upload: {
+        title: 'Upload 3D File',
+        description: 'Select an FBX, OBJ, VMA, or ZIP file',
+        selectFile: 'Select File',
+        uploading: 'Uploading...',
+        success: 'File uploaded successfully',
+        error: 'File upload failed',
+        myFiles: 'My Files',
+        noFiles: 'No files uploaded yet',
+      },
+      animation: {
+        title: 'Generate AI Animation',
+        promptLabel: 'Motion Prompt',
+        promptPlaceholder: 'e.g., Run, Jump, Sword attack',
+        generate: 'Generate',
+        generating: 'Generating...',
+        success: 'Animation generation started',
+        error: 'Animation generation failed',
+        selectFile: 'Please select a file first',
+        noAnimations: 'No animations generated yet',
+      },
+      viewer: {
+        title: '3D Viewer',
+        play: 'Play',
+        pause: 'Pause',
+        reset: 'Reset',
+      },
+      common: {
+        loading: 'Loading...',
+        error: 'Error',
+        success: 'Success',
+        cancel: 'Cancel',
+        delete: 'Delete',
+        download: 'Download',
+      },
+    },
+  },
+  ja: {
+    translation: {
+      nav: { home: 'ホーム', upload: 'アップロード', animations: 'アニメーション', viewer: 'ビューア' },
+      home: {
+        title: 'YH - AI 3Dアニメーション',
+        description: '3Dキャラクターをアップロードし、AIでアニメーションを生成します',
+        upload: 'ファイルをアップロード',
+        generate: 'アニメーション生成',
+      },
+      upload: {
+        title: '3Dファイルをアップロード',
+        description: 'FBX、OBJ、VMA、またはZIPファイルを選択してください',
+        selectFile: 'ファイルを選択',
+        uploading: 'アップロード中...',
+        success: 'ファイルが正常にアップロードされました',
+        error: 'ファイルのアップロードに失敗しました',
+        myFiles: 'マイファイル',
+        noFiles: 'アップロードされたファイルはありません',
+      },
+      animation: {
+        title: 'AIアニメーション生成',
+        promptLabel: 'モーションプロンプト',
+        promptPlaceholder: '例: 走る、ジャンプ、剣攻撃',
+        generate: '生成',
+        generating: '生成中...',
+        success: 'アニメーション生成が開始されました',
+        error: 'アニメーション生成に失敗しました',
+        selectFile: '先にファイルを選択してください',
+        noAnimations: '生成されたアニメーションはありません',
+      },
+      viewer: {
+        title: '3Dビューア',
+        play: '再生',
+        pause: '一時停止',
+        reset: 'リセット',
+      },
+      common: {
+        loading: '読み込み中...',
+        error: 'エラー',
+        success: '成功',
+        cancel: 'キャンセル',
+        delete: '削除',
+        download: 'ダウンロード',
+      },
+    },
+  },
+  zh: {
+    translation: {
+      nav: { home: '首页', upload: '上传', animations: '动画', viewer: '查看器' },
+      home: {
+        title: 'YH - AI 3D 动画',
+        description: '上传 3D 角色并使用 AI 生成动画',
+        upload: '上传文件',
+        generate: '生成动画',
+      },
+      upload: {
+        title: '上传 3D 文件',
+        description: '选择 FBX、OBJ、VMA 或 ZIP 文件',
+        selectFile: '选择文件',
+        uploading: '上传中...',
+        success: '文件上传成功',
+        error: '文件上传失败',
+        myFiles: '我的文件',
+        noFiles: '尚未上传任何文件',
+      },
+      animation: {
+        title: '生成 AI 动画',
+        promptLabel: '动作提示词',
+        promptPlaceholder: '例如: 奔跑、跳跃、剑术攻击',
+        generate: '生成',
+        generating: '生成中...',
+        success: '动画生成已开始',
+        error: '动画生成失败',
+        selectFile: '请先选择一个文件',
+        noAnimations: '尚未生成任何动画',
+      },
+      viewer: {
+        title: '3D 查看器',
+        play: '播放',
+        pause: '暂停',
+        reset: '重置',
+      },
+      common: {
+        loading: '加载中...',
+        error: '错误',
+        success: '成功',
+        cancel: '取消',
+        delete: '删除',
+        download: '下载',
+      },
+    },
+  },
+};
+
+i18next.use(initReactI18next).init({
+  resources,
+  lng: localStorage.getItem('yh_language') || navigator.language.split('-')[0] || 'en',
+  fallbackLng: 'en',
+  interpolation: {
+    escapeValue: false,
+  },
+});
+
+export default i18next;

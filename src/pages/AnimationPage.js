@@ -1,0 +1,73 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useAppStore } from '../store/appStore';
+import { listFiles, saveAnimation, listAnimations } from '../utils/fileManager';
+import { analyzeRig, generateAnimation } from '../utils/animationEngine';
+export default function AnimationPage() {
+    const { t } = useTranslation();
+    const { addAnimation, updateAnimation } = useAppStore();
+    const [files, setFiles] = useState([]);
+    const [selectedFileId, setSelectedFileId] = useState('');
+    const [prompt, setPrompt] = useState('');
+    const [generating, setGenerating] = useState(false);
+    const [message, setMessage] = useState(null);
+    const [storedAnimations, setStoredAnimations] = useState([]);
+    useEffect(() => {
+        loadFiles();
+        loadAnimations();
+    }, []);
+    const loadFiles = async () => {
+        const files = await listFiles();
+        setFiles(files);
+    };
+    const loadAnimations = async () => {
+        const anims = await listAnimations();
+        setStoredAnimations(anims);
+    };
+    const handleGenerate = async (e) => {
+        e.preventDefault();
+        if (!selectedFileId) {
+            setMessage({ type: 'error', text: t('animation.selectFile') });
+            return;
+        }
+        if (!prompt.trim())
+            return;
+        setGenerating(true);
+        setMessage(null);
+        try {
+            const selectedFile = files.find((f) => f.id === selectedFileId);
+            if (!selectedFile)
+                throw new Error('File not found');
+            const animationId = `anim_${Date.now()}`;
+            // Add animation record
+            addAnimation({
+                id: animationId,
+                fileId: selectedFileId,
+                prompt,
+                status: 'PROCESSING',
+                createdAt: new Date().toISOString(),
+            });
+            // Analyze rig
+            const rigData = analyzeRig();
+            // Generate animation
+            const { glbData } = await generateAnimation(rigData, prompt, animationId);
+            // Save animation
+            await saveAnimation(selectedFileId, prompt, glbData);
+            // Update animation status
+            updateAnimation(animationId, { status: 'COMPLETED' });
+            setMessage({ type: 'success', text: t('animation.success') });
+            setPrompt('');
+            loadAnimations();
+        }
+        catch (error) {
+            setMessage({ type: 'error', text: t('animation.error') });
+        }
+        finally {
+            setGenerating(false);
+        }
+    };
+    return (_jsx("div", { className: "min-h-screen bg-dark-bg p-6", children: _jsxs("div", { className: "max-w-4xl mx-auto", children: [_jsx("h1", { className: "text-4xl font-bold text-white mb-2", children: t('animation.title') }), _jsxs("form", { onSubmit: handleGenerate, className: "bg-dark-surface border border-dark-border rounded-2xl p-6 mb-8", children: [_jsxs("div", { className: "mb-6", children: [_jsx("label", { className: "block text-dark-muted text-sm mb-2", children: "Select File" }), _jsxs("select", { value: selectedFileId, onChange: (e) => setSelectedFileId(e.target.value), className: "w-full bg-dark-bg border border-dark-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand/50", children: [_jsx("option", { value: "", children: "-- Select a file --" }), files.map((f) => (_jsx("option", { value: f.id, children: f.name }, f.id)))] })] }), _jsxs("div", { className: "mb-6", children: [_jsx("label", { className: "block text-dark-muted text-sm mb-2", children: t('animation.promptLabel') }), _jsx("textarea", { value: prompt, onChange: (e) => setPrompt(e.target.value), placeholder: t('animation.promptPlaceholder'), rows: 3, className: "w-full bg-dark-bg border border-dark-border rounded-xl px-4 py-3 text-white placeholder-dark-muted focus:outline-none focus:border-brand/50 resize-none" })] }), _jsxs("button", { type: "submit", disabled: generating || !selectedFileId || !prompt.trim(), className: "w-full bg-brand hover:bg-brand-dark disabled:opacity-50 text-white font-semibold py-3 px-6 rounded-xl transition-colors flex items-center justify-center gap-2", children: [generating && _jsx("div", { className: "w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" }), generating ? t('animation.generating') : t('animation.generate')] })] }), message && (_jsx("div", { className: `p-4 rounded-xl mb-6 ${message.type === 'success'
+                        ? 'bg-green-500/10 border border-green-500/20 text-green-400'
+                        : 'bg-red-500/10 border border-red-500/20 text-red-400'}`, children: message.text })), _jsx("h2", { className: "text-2xl font-semibold text-white mb-4", children: "Generated Animations" }), storedAnimations.length === 0 ? (_jsx("div", { className: "bg-dark-surface border border-dark-border rounded-xl p-8 text-center", children: _jsx("p", { className: "text-dark-muted", children: t('animation.noAnimations') }) })) : (_jsx("div", { className: "space-y-3", children: storedAnimations.map((anim) => (_jsxs("div", { className: "bg-dark-surface border border-dark-border rounded-xl p-4", children: [_jsx("p", { className: "text-white font-medium", children: anim.prompt }), _jsx("p", { className: "text-dark-muted text-sm mt-1", children: new Date(anim.createdAt).toLocaleString() })] }, anim.id))) }))] }) }));
+}
